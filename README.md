@@ -2,11 +2,11 @@
 
 SplitEasy tracks shared expenses in Indian rupees. Create a group for a flat or a trip, enter who paid, and see how much each person owes. Record a repayment and the balances update from the ledger.
 
-**[Try the interactive demo on GitHub Pages](https://prashant-hu.github.io/SplitEasy/)** · [Run the full app locally](#local-setup)
+**[Open SplitEasy](https://spliteasy-prashant-hu.onrender.com/)** · [Try the demo without signing in](https://prashant-hu.github.io/SplitEasy/) · [Run locally](#local-setup)
 
-Open **Goa getaway**, add a ₹100 expense, and check how the extra paisa is distributed. Under **Balances**, record a sample repayment and watch the totals change. You can also create a group and add `mira@example.test` or `kabir@example.test`.
+**Live app.** [Create an account](https://spliteasy-prashant-hu.onrender.com/register) to save groups and expenses in PostgreSQL. Friends need to register before you can add them by email. The free server can take about a minute to wake up after inactivity. This is a portfolio project. Email ownership is unverified, so use sample expenses and avoid sensitive payment details. Automated email reminders are disabled. Recording a repayment updates balances without moving money.
 
-The public demo uses fictional data held in your browser tab. Reloading restores the original examples. Use the full app below for sign-in, a shared PostgreSQL ledger, UPI links and email reminders.
+**GitHub Pages demo.** Open **Goa getaway**, add a ₹100 expense, and check how the extra paisa is distributed. Under **Balances**, record a sample repayment and watch the totals change. You can also create a group and add `mira@example.test` or `kabir@example.test`. Reloading resets the fictional data in your browser tab.
 
 ![SplitEasy dashboard with example balances and two groups](docs/dashboard.png)
 
@@ -106,6 +106,8 @@ Run a single Node.js web service from the repository root. Express serves the pr
 | Environment | `NODE_ENV=production`, `NODE_VERSION=24` |
 
 Set `DATABASE_URL` to a direct, TLS-enabled PostgreSQL connection string. Generate separate private values for `JWT_ACCESS_SECRET` and `REFRESH_TOKEN_PEPPER` using the commands above. Store all three in the hosting provider's environment settings. Leave `VITE_API_URL` and `CLIENT_ORIGIN` unset for the default Render domain. Migrations run at startup. The hosted app starts without sample accounts.
+
+GitHub Actions publishes the demo after checks pass on `main`. The Render service uses the public repository URL. To release a new app version after checks pass, choose **Manual Deploy → Deploy latest commit** in Render.
 
 ## Running the checks
 
