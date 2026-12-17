@@ -2,17 +2,15 @@
 
 SplitEasy tracks shared expenses in Indian rupees. Create a group for a flat or a trip, enter who paid, and see how much each person owes. Record a repayment and the balances update from the ledger.
 
-This repository contains the local web app and API. There is no hosted instance.
+**[Try the interactive demo on GitHub Pages](https://prashant-hu.github.io/SplitEasy/)** · [Run the full app locally](#local-setup)
+
+Open **Goa getaway**, add a ₹100 expense, and check how the extra paisa is distributed. Under **Balances**, record a sample repayment and watch the totals change. You can also create a group and add `mira@example.test` or `kabir@example.test`.
+
+The public demo uses fictional data held in your browser tab. Reloading restores the original examples. Use the full app below for sign-in, a shared PostgreSQL ledger, UPI links and email reminders.
 
 ![SplitEasy dashboard with example balances and two groups](docs/dashboard.png)
 
 [Sign-in screen](docs/signin.png) · [Balances on a 360 px phone](docs/balance-mobile.png)
-
-### Starting the prepared Windows copy
-
-If you have the original Codex workspace, double-click `Start-SplitEasy.cmd` in the folder above this repository. Keep that window open and visit [localhost:5173](http://localhost:5173). The demo groups are already set up. To stop, press Ctrl+C in that window and then run `Stop-SplitEasy-Database.cmd` from the same folder.
-
-These two local shortcuts use the Node 20 runtime and PostgreSQL 17 cluster in the workspace's `work/split` folder. Keep that folder with the project to preserve the database. For a separate checkout, follow [Local setup](#local-setup).
 
 ## Try a trip and a shared flat
 
@@ -117,7 +115,9 @@ npm run build
 
 The [server test configuration](server/vitest.config.ts) refuses any database whose name does not end in `_test`. Vitest and Supertest exercise the calculations and API. Client tests use jsdom and React Testing Library. Coverage thresholds for the server's `src/lib` are 80% for lines, statements, functions and branches.
 
-[GitHub Actions](.github/workflows/ci.yml) is configured for pushes and pull requests. It starts a PostgreSQL 15 service, generates temporary secrets, applies migrations, then runs lint, type checks, tests, coverage and a build.
+[GitHub Actions](.github/workflows/ci.yml) starts a PostgreSQL 15 service, generates temporary secrets, applies migrations, then runs lint, type checks, tests, coverage and both builds. Successful runs on `main` publish only `client/dist-pages` to GitHub Pages.
+
+To preview the static demo locally after installing dependencies, run `npm run build:pages -w client` followed by `npm exec -w client -- vite preview --base /SplitEasy/ --outDir dist-pages`. Open the displayed URL ending in `/SplitEasy/`.
 
 ## Architecture
 

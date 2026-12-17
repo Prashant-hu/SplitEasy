@@ -1,8 +1,8 @@
 # SplitEasy design decisions
 
-## Local scope
+## Hosting and demo data
 
-SplitEasy uses two npm workspaces, a React client and an Express API, backed by PostgreSQL 15 or newer. The project runs locally. The supplied [brief](PROJECT_SPEC.md) also describes hosted deployment and possible résumé claims. A live URL, delivery of real email and production usage metrics all require separate verification.
+SplitEasy uses two npm workspaces, a React client and an Express API, backed by PostgreSQL 15 or newer. The full app runs locally. The [GitHub Pages demo](https://prashant-hu.github.io/SplitEasy/) runs the React interface against a temporary ledger in memory. It shares sample data, split calculations, balance calculations, debt simplification and CSV formatting with the server. Hash routing supports direct links on a static host. No credentials or private records are needed. Reloading starts a new demo.
 
 ## One source of truth for each split
 
