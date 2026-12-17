@@ -40,7 +40,7 @@ export default function AuthPage({ register = false }: { register?: boolean }) {
       <div/>
     </section>
     <aside className="poster" aria-hidden="true">
-      <img src="/split.svg" alt=""/>
+      <img src={import.meta.env.BASE_URL + 'split.svg'} alt=""/>
       <h2>Good times.<br/>Fair shares<span>.</span></h2>
       <p>From everyday bills to weekend trips,<br/>keep track of who owes what.</p>
     </aside>

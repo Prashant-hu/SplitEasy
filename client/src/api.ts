@@ -19,13 +19,15 @@ export interface Payment {
   id: string; fromUserId: string; toUserId: string; note: string | null; amount: number; createdAt: string;
 }
 
-const base = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+export const demoMode = import.meta.env.MODE === 'pages';
+const base = demoMode ? '' : import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 type Session = { user: User; accessToken: string };
 let token: string | undefined;
 let refreshing: Promise<User> | undefined;
 export const expired = new EventTarget();
 
 async function request(path: string, method: string, body?: unknown, authed = true): Promise<Response> {
+  if (demoMode) throw new Error('This demo uses sample data only.');
   const usedToken = token;
   const send = () => fetch(base + path, {
     method, credentials: 'include',
@@ -55,6 +57,7 @@ async function request(path: string, method: string, body?: unknown, authed = tr
 }
 
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  if (demoMode) return (await import('./demo')).demoApi<T>(path, method, body);
   const res = await request(path, method, body);
   return res.status === 204 ? undefined as T : res.json();
 }
@@ -67,6 +70,7 @@ export async function authenticate(action: 'login' | 'register' | 'refresh', bod
 }
 
 export function restore() {
+  if (demoMode) return import('./demo').then(data => data.demoUser);
   // All requests that encounter the same expired access token share one rotation.
   refreshing ??= authenticate('refresh').finally(() => { refreshing = undefined; });
   return refreshing;
@@ -78,8 +82,10 @@ export function clearSession() {
 }
 
 export async function exportGroup(id: string) {
-  const response = await request('/groups/' + id + '/export.csv', 'GET');
-  const url = URL.createObjectURL(await response.blob());
+  const csv = demoMode
+    ? new Blob([(await import('./demo')).demoCsv(id)], { type: 'text/csv;charset=utf-8' })
+    : await (await request('/groups/' + id + '/export.csv', 'GET')).blob();
+  const url = URL.createObjectURL(csv);
   const link = document.createElement('a');
   link.href = url;
   link.download = 'spliteasy-' + id + '.csv';

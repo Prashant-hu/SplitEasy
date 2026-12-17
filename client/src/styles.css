@@ -83,6 +83,8 @@ svg {flex-shrink:0}
 .poster p {color:#5b537b;font-size:clamp(15px,1.3vw,19px);line-height:1.55;margin-top:20px}
 /* Navigation and dashboard */
 .topbar {background:white;border-bottom:1px solid var(--line)}
+.demobar {display:flex;align-items:center;justify-content:center;gap:20px;padding:11px 18px;background:#ece8ff;color:#433379;font-size:14px}
+.demobar button {white-space:nowrap}
 .barinner {display:flex;align-items:center;gap:22px;max-width:1176px;padding:0 40px;margin:0 auto;height:78px}
 .navitem,.account {gap:8px;font-size:14px;font-weight:650}
 .navitem {color:var(--gray);padding:9px 15px;border-radius:10px;margin-left:22px}
@@ -195,6 +197,8 @@ dialog header {margin-bottom:21px}
  .authpanel {padding:18px 32px 18px 20px}
 }
 @media(max-width:740px) {
+ .demobar {font-size:13px;gap:12px;padding:9px 14px;justify-content:space-between}
+ .demobar strong {display:block}
  .auth {display:block;padding:0}
  .authpanel {padding:28px 24px;min-height:95dvh}
  .authbox {padding:46px 0}

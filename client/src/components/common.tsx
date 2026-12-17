@@ -22,7 +22,7 @@ export function useSave<T = void>(onDone: (result: T) => void) {
 }
 
 export function Logo() {
-  return <Link className="brand" to="/"><img width="36" alt="" src="/mark.svg"/>SplitEasy</Link>;
+  return <Link className="brand" to="/"><img width="36" alt="" src={import.meta.env.BASE_URL + 'mark.svg'}/>SplitEasy</Link>;
 }
 
 export function Notice({ error }: { error?: Error | null }) {

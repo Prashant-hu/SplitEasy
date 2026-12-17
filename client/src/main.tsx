@@ -1,9 +1,9 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Link, NavLink, Outlet, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider, useMutation } from '@tanstack/react-query';
-import { ChevronLeft, LayoutGrid, LogOut, Settings } from 'lucide-react';
-import { api, clearSession, type User } from './api';
+import { ChevronLeft, LayoutGrid, LogOut, RotateCcw, Settings } from 'lucide-react';
+import { api, clearSession, demoMode, type User } from './api';
 import { AuthProvider, ProtectedRoute, useAuth } from './auth';
 import { Avatar, fields, Logo, Notice, useSave } from './components/common';
 import AuthPage from './pages/AuthPage';
@@ -14,6 +14,7 @@ import '@fontsource-variable/manrope';
 import './styles.css';
 
 const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 15000 } } });
+const Router = demoMode ? HashRouter : BrowserRouter;
 
 function Shell() {
   const {user} = useAuth();
@@ -21,11 +22,17 @@ function Shell() {
   return <>
     <header className="topbar"><nav aria-label="Main" className="barinner">
       <Logo/><NavLink className="navitem" end to="/"><LayoutGrid/>Overview</NavLink>
+      {demoMode ? <div className="account"><Avatar name={user!.name}/><span>{user!.name}</span></div> : <>
       <NavLink to="/settings" className="account" aria-label="Account settings">
         <Avatar name={user!.name}/><span>{user!.name}</span><Settings/>
       </NavLink>
       <button className="icon" aria-label="Sign out" title="Sign out" onClick={()=>logout.mutate()} disabled={logout.isPending}><LogOut/></button>
+      </>}
     </nav><Notice error={logout.error}/></header>
+    {demoMode && <aside className="demobar">
+      <p><strong>Interactive demo</strong> · Sample data resets on reload.</p>
+      <button className="textbtn" onClick={() => { window.location.hash = '/'; window.location.reload(); }}><RotateCcw/>Reset demo</button>
+    </aside>}
     <Outlet/>
   </>;
 }
@@ -51,16 +58,16 @@ function Profile() {
 }
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><QueryClientProvider client={client}><BrowserRouter><AuthProvider>
+  <StrictMode><QueryClientProvider client={client}><Router><AuthProvider>
     <Routes>
-      <Route path="/login" element={<AuthPage/>}/>
-      <Route path="/register" element={<AuthPage key="register" register/>}/>
+      {!demoMode && <Route path="/login" element={<AuthPage/>}/>}
+      {!demoMode && <Route path="/register" element={<AuthPage key="register" register/>}/>}
       <Route element={<ProtectedRoute/>}><Route element={<Shell/>}>
         <Route index element={<Dashboard/>}/>
         <Route path="/groups/:id" element={<GroupDetail/>}/>
-        <Route path="/settings" element={<Profile/>}/>
+        {!demoMode && <Route path="/settings" element={<Profile/>}/>}
       </Route></Route>
       <Route path="*" element={<main className="container empty"><h1>Page not found</h1><Link className="textbtn" to="/">Back to SplitEasy</Link></main>}/>
     </Routes>
-  </AuthProvider></BrowserRouter></QueryClientProvider></StrictMode>
+  </AuthProvider></Router></QueryClientProvider></StrictMode>
 );

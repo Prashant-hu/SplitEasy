@@ -27,7 +27,7 @@ export default function Dashboard() {
       <button className="primary" onClick={() => { create.reset(); setOpen(true); }}><Plus/>Create group</button>
     </div>
     {data && net !== undefined ? <section className="stats" aria-label="Account totals">
-      <article className="total"><div><Wallet/>Net balance</div><strong>{money(net)}</strong><img src="/coins.svg" alt=""/></article>
+      <article className="total"><div><Wallet/>Net balance</div><strong>{money(net)}</strong><img src={import.meta.env.BASE_URL + 'coins.svg'} alt=""/></article>
       <article><div><span className="credit"><ArrowDownLeft/></span>You get back</div><strong className="credit">{money(data.totalOwedToYou)}</strong></article>
       <article><div><span className="debit"><ArrowUpRight/></span>You owe</div><strong className="debit">{money(data.totalYouOwe)}</strong></article>
     </section> : <Pending query={summary}/>}

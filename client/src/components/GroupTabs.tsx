@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, CircleCheck, HandCoins, UserMinus, UserPlus } from 'lucide-react';
-import { type Balance, type Debt, type Group, type Member, type Payment } from '../api';
+import { demoMode, type Balance, type Debt, type Group, type Member, type Payment } from '../api';
 import { useAuth } from '../auth';
 import { decimal, hundredths, money, prettyDate } from '../lib/money';
 import { Avatar, fields, Modal, Notice, Pending, useData, useSave } from './common';
@@ -106,7 +106,7 @@ export function Members({group}: GroupProps) {
         save.mutate(selected==='add' ? {path,body:fields(e.currentTarget)} : {path:path+'/'+selected.id,method:'DELETE'});
       }}>
         {selected==='add' ? <><label>Email address<input required name="email" type="email" maxLength={254} placeholder="friend@example.com"/></label>
-          <p className="muted">Use the email they registered with on SplitEasy.</p></> :
+          <p className="muted">{demoMode ? 'Use mira@example.test or kabir@example.test for this demo.' : 'Use the email they registered with on SplitEasy.'}</p></> :
           <p>{selected.name} will lose access to this group. Their balance must be zero first.</p>}
         <Notice error={save.error}/>
         <button className={'primary' + (selected==='add' ? '' : ' destructive')} disabled={save.isPending}>{selected==='add' ? 'Add member' : 'Remove member'}</button>
