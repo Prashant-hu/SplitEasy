@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 395" fill="none">
+<defs>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#251d49" opacity=".4"/></pattern>
+ <g id="star" fill="#ffe283" stroke="#22184c" stroke-width="2.6" stroke-linejoin="round"><path d="M0-23Q2-2 19 0 2 2 0 23-3 2-19 0-3-2 0-23Z"/></g>
+ <g id="coin" stroke="#241a4c" stroke-width="3">
+ <rect width="80" height="74" x="-34" y="-37" rx="36" fill="#fa9553"/><path d="M17-35l3 70M26-32l3 61M35-25l3 45"/>
+ <circle r="37" fill="#ffce59"/><circle r="28" fill="#ffda75" stroke="#f2a83f"/>
+ <path d="M-10-13h21m-21 8h21M-6-13C7-13 7 2-8 2L4 16" stroke-width="4.5" stroke-linecap="round"/>
+ </g>
+</defs>
+<ellipse cx="277" cy="205" rx="211" ry="145" stroke="#8871df" stroke-dasharray="5 8" stroke-width="1.7" transform="rotate(-20 277 205)"/>
+<g stroke="#251c4d" stroke-linejoin="round" stroke-width="3.4" stroke-linecap="round">
+ <g transform="rotate(-15 275 200)">
+ <rect x="146" y="75" width="205" height="256" rx="23" fill="#29204f"/>
+ <rect x="138" y="67" width="205" height="256" rx="23" fill="#adf080"/>
+ <rect x="138" y="67" width="205" height="256" rx="23" fill="url(#dots)" stroke="none"/>
+ </g>
+ <g transform="rotate(8 287 195)">
+ <path d="M189 55h211v272l-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-16 12Z" fill="#281d50"/>
+ <path d="M180 46h211v272l-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-15 12-15-12-16 12Z" fill="#fffdf7"/>
+ <path d="M196 62h178" stroke="#e5e1fc" stroke-width="10"/>
+ <path d="M217 91h54m-54 15h36m74-15h26" stroke-width="7"/>
+ <path d="M201 129h169M201 235h169" stroke-dasharray="4 8" stroke-width="2.5"/>
+ <path d="M216 157h72m46 0h20m-138 25h50m55 0h33m-138 25h58m56 0h24" stroke="#b5accd" stroke-width="7"/>
+ <path d="M216 266h45m53 0h40" stroke-width="9"/>
+ </g>
+ <g transform="translate(403 112) rotate(12)">
+ <circle r="53" cx="4" cy="5" fill="#241a4c"/><circle r="53" fill="#beff93"/>
+ <path d="M-22-1l16 16 29-32" stroke-width="10"/>
+ </g>
+ <g transform="translate(144 231) rotate(-13)">
+ <rect x="-61" y="-35" width="128" height="84" rx="17" fill="#251c4d"/>
+ <rect x="-66" y="-42" width="128" height="84" rx="17" fill="#ff946b"/>
+ <path d="M-65-19H62v14H-65z" fill="#251c4d"/>
+ <rect x="-48" y="9" rx="4" width="24" height="16" fill="#ffe289"/>
+ <circle cx="27" cy="17" r="9" fill="#ffde82"/><circle cx="39" cy="17" r="9" fill="#fffbec"/>
+ </g>
+ <path d="M98 108q-15-19-31-17m30 31-18 2m32-23-3-18M472 193l20-8m-20 21 11 3"/>
+</g>
+<use href="#coin" transform="translate(375 298) rotate(17) scale(1.17)"/>
+<use href="#coin" transform="translate(129 95) rotate(-16) scale(.68)"/>
+<use href="#star" transform="translate(213 35) scale(.7)"/>
+<use href="#star" transform="translate(453 229) scale(1.05)"/>
+<use href="#star" transform="translate(103 321) scale(.8)"/>
+<path stroke="#281c53" stroke-width="2.8" stroke-linecap="round" d="M68 160h16m-8-8v16m396 115h12m-6-6v12m-69 65h15m-7-7v14"/>
+</svg>
