@@ -81,7 +81,7 @@ SMTP_FROM=
 
 The API also accepts environment variables supplied by the shell. Each secret must contain at least 32 characters. Leave the mail fields empty for local previews.
 
-The client defaults to `http://localhost:4000/api`. To change it, copy [`client/.env.example`](client/.env.example) to `client/.env` and adjust `VITE_API_URL`. Keep secrets out of all `VITE_` variables because their values ship to the browser. Use `localhost` consistently for both servers so the cookie and the allowed browser origin match.
+The development client defaults to `http://localhost:4000/api`. To change it, copy [`client/.env.example`](client/.env.example) to `client/.env` and adjust `VITE_API_URL`. Keep secrets out of all `VITE_` variables because their values ship to the browser. Use `localhost` consistently for both servers so the cookie and the allowed browser origin match.
 
 ### 4. Create the tables and start the app
 
@@ -93,6 +93,19 @@ npm run dev
 ```
 
 The first two commands generate Prisma Client and apply pending migrations. The optional seed adds demo users and two groups. Repeating the seed preserves existing groups and edits. Skip it for an empty database. The development command starts Vite on port 5173 and Express on port 4000. Press **Ctrl+C** to stop them.
+
+## Hosting the full app
+
+Run a single Node.js web service from the repository root. Express serves the production build and the API on one origin. Use a separate PostgreSQL database for the hosted app.
+
+| Render setting | Value |
+| --- | --- |
+| Build command | `npm ci --include=dev && npm run db:generate && npm run build` |
+| Start command | `npm run db:migrate && npm start -w server` |
+| Health check | `/` |
+| Environment | `NODE_ENV=production`, `NODE_VERSION=24` |
+
+Set `DATABASE_URL` to a direct, TLS-enabled PostgreSQL connection string. Generate separate private values for `JWT_ACCESS_SECRET` and `REFRESH_TOKEN_PEPPER` using the commands above. Store all three in the hosting provider's environment settings. Leave `VITE_API_URL` and `CLIENT_ORIGIN` unset for the default Render domain. Migrations run at startup. The hosted app starts without sample accounts.
 
 ## Running the checks
 
@@ -140,7 +153,7 @@ flowchart LR
 
 ## API summary
 
-Paths below are relative to `http://localhost:4000/api`. Send JSON for request bodies. Register and login issue an access token and refresh cookie. Refresh uses the cookie. All other routes require `Authorization: Bearer <accessToken>`. Group resources are restricted to members.
+Paths below are relative to `/api` on the hosted app or `http://localhost:4000/api` in development. Send JSON for request bodies. Register and login issue an access token and refresh cookie. Refresh uses the cookie. All other routes require `Authorization: Bearer <accessToken>`. Group resources are restricted to members.
 
 | Method | Path | Purpose |
 | --- | --- | --- |

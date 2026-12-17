@@ -61,6 +61,7 @@ describe('group permissions', () => {
       expect.objectContaining({ id: member.id, role: 'MEMBER' }),
     ]));
     expect(JSON.stringify(body)).not.toContain('passwordHash');
+    expect(body.members[0]).not.toHaveProperty('upiId');
     expect((await member.api.get('/api/groups')).body).toEqual([body]);
     expect((await outsider.api.get('/api/groups')).body).toEqual([]);
     await member.api.post(group + '/members').send({ email: outsider.email }).expect(403);

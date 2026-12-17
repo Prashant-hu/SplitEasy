@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
@@ -20,8 +21,10 @@ function limitRequests(limit: number) {
 }
 
 export const app = express();
+// Render terminates HTTPS at its proxy. Rate-limit the forwarded client IP.
+if (process.env.RENDER === 'true') app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({
+app.use('/api', cors({
   credentials: true,
   origin(origin, callback) {
     if (origin && origin !== env.CLIENT_ORIGIN) {
@@ -32,13 +35,19 @@ app.use(cors({
 }));
 app.use('/api', limitRequests(300));
 app.use('/api/auth', limitRequests(30));
-app.use(express.json({ limit: '64kb' }));
-app.use(cookieParser());
+app.use('/api', express.json({ limit: '64kb' }), cookieParser());
 app.use('/api', (_req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
 app.use('/api', authRouter);
 app.use('/api', requireAuth, ledgerRouter);
+if (env.NODE_ENV === 'production') {
+  const web = resolve(__dirname, '../../client/dist');
+  app.use(express.static(web, { index: false, redirect: false }));
+  app.get(['/', '/login', '/register', '/settings', '/groups/:id'], (_req, res) => {
+    res.set('Cache-Control', 'no-cache').sendFile(resolve(web, 'index.html'));
+  });
+}
 app.use((_req, _res, next) => next(new HttpError(404, 'NOT_FOUND', 'Endpoint not found.')));
 app.use(errorHandler);

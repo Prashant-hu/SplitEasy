@@ -1,7 +1,7 @@
 import type { SplitType } from '../../server/src/lib/splits';
 
 export interface User { id: string; name: string; email: string; upiId: string | null }
-export interface Member extends User { role: 'ADMIN' | 'MEMBER' }
+export interface Member extends Omit<User, 'upiId'> { role: 'ADMIN' | 'MEMBER' }
 export interface Group { id: string; name: string; createdById: string; members: Member[] }
 export interface Expense {
   id: string; groupId: string; description: string; date: string; amount: number;
@@ -20,7 +20,7 @@ export interface Payment {
 }
 
 export const demoMode = import.meta.env.MODE === 'pages';
-const base = demoMode ? '' : import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const base = demoMode ? '' : import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api' : '/api');
 type Session = { user: User; accessToken: string };
 let token: string | undefined;
 let refreshing: Promise<User> | undefined;

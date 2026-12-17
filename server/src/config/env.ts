@@ -23,7 +23,10 @@ const config = z.object({
   path: ['REFRESH_TOKEN_PEPPER'],
 });
 
-const parsed = config.safeParse(process.env);
+const parsed = config.safeParse({
+  ...process.env,
+  CLIENT_ORIGIN: process.env.CLIENT_ORIGIN || process.env.RENDER_EXTERNAL_URL,
+});
 if (!parsed.success) {
   const keys = parsed.error.issues.map(issue => issue.path.join('.'));
   throw new Error('Check these server environment variables: ' + keys.join(', '));

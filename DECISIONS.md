@@ -2,7 +2,7 @@
 
 ## Hosting and demo data
 
-SplitEasy uses two npm workspaces, a React client and an Express API, backed by PostgreSQL 15 or newer. The full app runs locally. The [GitHub Pages demo](https://prashant-hu.github.io/SplitEasy/) runs the React interface against a temporary ledger in memory. It shares sample data, split calculations, balance calculations, debt simplification and CSV formatting with the server. Hash routing supports direct links on a static host. No credentials or private records are needed. Reloading starts a new demo.
+SplitEasy uses two npm workspaces, a React client and an Express API, backed by PostgreSQL 15 or newer. The full app can run locally or on Render with Neon PostgreSQL. The [GitHub Pages demo](https://prashant-hu.github.io/SplitEasy/) runs the React interface against a temporary ledger in memory. It shares sample data, split calculations, balance calculations, debt simplification and CSV formatting with the server. Hash routing supports direct links on a static host. No credentials or private records are needed. Reloading starts a new demo.
 
 ## One source of truth for each split
 
@@ -43,7 +43,9 @@ Passwords use Argon2id. Access tokens are signed JWTs valid for 15 minutes. The 
 
 The API issues 32 random bytes for a refresh token and stores an HMAC-SHA-256 digest using a server-side pepper. The original token travels in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie scoped to `/api/auth` for seven days. Refresh rotates the token inside a transaction. Reuse of a revoked token invalidates that user's outstanding refresh tokens. Logout revokes the current refresh token. Any already issued access JWT still expires on its original 15-minute schedule.
 
-Local browser traffic uses `http://localhost:5173` and `http://localhost:4000`. These addresses share a site but have different origins because their ports differ. The API allows the specific `CLIENT_ORIGIN`, and the client includes credentials. Modern browsers support secure cookies on localhost for development. Avoid mixing `localhost` with `127.0.0.1` or an HTTP network address. If hosted later, prefer a shared HTTPS origin with `/api` forwarded to Express. A cross-site deployment needs a separate review of cookie, CORS and CSRF protections.
+Local browser traffic uses `http://localhost:5173` and `http://localhost:4000`. These addresses share a site but have different origins because their ports differ. The API allows the specific `CLIENT_ORIGIN`, and the client includes credentials. Modern browsers support secure cookies on localhost for development. Avoid mixing `localhost` with `127.0.0.1` or an HTTP network address.
+
+In production, Express serves the compiled React app and handles `/api` on the same HTTPS origin. This keeps the refresh cookie first-party. Only known browser routes serve the HTML entry point, so missing assets and API errors retain their own status codes. On Render the allowed origin defaults to `RENDER_EXTERNAL_URL`. Override `CLIENT_ORIGIN` when using a custom domain.
 
 ## Private data and local tests
 

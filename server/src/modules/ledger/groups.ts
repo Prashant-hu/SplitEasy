@@ -14,7 +14,7 @@ const groupView = {
     orderBy: { joinedAt: 'asc' },
     select: {
       role: true,
-      user: { select: { id: true, name: true, email: true, upiId: true } },
+      user: { select: { id: true, name: true, email: true } },
     },
   },
 } satisfies Prisma.GroupSelect;
